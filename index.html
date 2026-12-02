@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>眠(ねむり) | 空港ラウンジのような休憩ラウンジ＆仮眠室</title>
+  <meta name="description" content="駅から徒歩1分。新幹線・列車までの時間をつぶせる空港ラウンジのような空間と、ホテルのような仮眠室。">
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+  <script src="closed-calendar.js" defer></script>
+  <script src="news.js" defer></script>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <!-- 最初の画面(写真+文字) -->
+  <section class="hero hero-photo">
+    <div class="hero-inner">
+      <p class="eyebrow pop">Lounge ＆ HOTEL</p>
+      <h1 class="pop">空港ラウンジのような<br>仮眠室</h1>
+      <p class="lead pop">新幹線・列車まで時間をつぶせる空港ラウンジのような空間、ホテルのような仮眠室も搭載。<br>駅から徒歩1分。清潔・静か・リーズナブル。</p>
+      <div class="pop">
+        <a class="btn" href="reserve.html">空室・ご予約</a>
+        <a class="btn ghost" href="plans.html">客室プランを見る</a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+
+    <!-- 営業時間・休館日 -->
+    <section id="hours" class="section hours-section">
+      <h2>営業時間のご案内</h2>
+      <div class="hours-grid">
+
+        <div class="hours-info">
+          <h3 class="hours-title">休憩ラウンジ　休館日</h3>
+          <ul class="closed-rules">
+            <li>24時間営業</li>
+            <li>隔週水曜日</li>
+            <li>年末休み(12月31日〜1月1日)</li>
+            <li>不定期でお休みをいただくことがあります。最新の休館日は、カレンダーでご確認ください。</li>
+          </ul>
+          <p class="note">※営業時間・休館日は架空の内容です。</p>
+          <h3 class="hours-title">ホテル　受付時間</h3>
+          <dl class="hours-list">
+            <div><dt>フロント</dt><dd>24時間受付</dd></div>
+            <div><dt>ホテルチェックイン</dt><dd>15:00〜</dd></div>
+            <div><dt>ホテルチェックアウト</dt><dd>〜10:00</dd></div>
+            <div><dt>ホテルモーニング</dt><dd>7:00〜10:00</dd></div>
+          </dl>
+
+        </div>
+
+        <!-- 休館日カレンダー(下のスクリプトが中身を作ります) -->
+        <div class="closed-wrap">
+          <h3 class="hours-title">休憩ラウンジ　休館日カレンダー</h3>
+          <div class="closed-calendar" id="closed-calendar" aria-label="休館日カレンダー">
+            <p>休館日カレンダーを読み込めませんでした。closed-calendar.js が、index.html と同じフォルダにあるか確認してください。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section news" id="news">
+      <h2>お知らせ</h2>
+      <ul class="news-list" id="news-list">
+        <li>お知らせを読み込めませんでした。news.js が、index.html と同じフォルダにあるか確認してください。</li>
+      </ul>
+    </section>
+
+     <!-- 3つの特長 -->
+    <section class="section alt features">
+      <h2>3つの特長</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>プライベート空間</h3>
+          <p>カーテンではなく扉付きのカプセル。コンセント・読書灯・個別換気つきで、まわりを気にせず休めます。</p>
+        </article>
+        <article class="card">
+          <h3>清潔・静かな館内</h3>
+          <p>寝具は毎日交換。22時以降は静音エリアとして、会話や通話は共用ラウンジでお願いしています。</p>
+        </article>
+        <article class="card">
+          <h3>駅近・24時間チェックイン</h3>
+          <p>最終チェックインの心配なし。深夜到着、早朝出発でもお使いいただけます。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- メニュー(4枚) -->
+    <section class="section menu-section">
+      <h2>メニュー</h2>
+      <div class="grid nav-cards">
+        <a class="nav-card" href="lounge.html">
+          <span class="nav-card-en">LOUNGE</span>
+          <h3>休憩ラウンジ</h3>
+          <p>1000種以上の漫画・雑誌、仕事に集中できるワークスペースやドリンクコーナー完備。</p>
+          <span class="more">詳しく見る →</span>
+        </a>
+        <a class="nav-card" href="plans.html">
+          <span class="nav-card-en">ROOMS &amp; PLANS</span>
+          <h3>宿泊プラン</h3>
+          <p>カプセルタイプ・個室タイプと料金をご案内します。男女別フロア。</p>
+          <span class="more">詳しく見る →</span>
+        </a>
+        <a class="nav-card" href="guide.html">
+          <span class="nav-card-en">GUIDE</span>
+          <h3>利用案内</h3>
+          <p>ラウンジ・ホテルのご利用方法、チェックインの流れ、館内のルール、よくある質問はこちら。</p>
+          <span class="more">詳しく見る →</span>
+        </a>
+        <a class="nav-card accent" href="reserve.html">
+          <span class="nav-card-en">RESERVATION</span>
+          <h3>ご予約</h3>
+          <p>ご希望の日程とプランを選んで、かんたんにご予約いただけます。</p>
+          <span class="more">予約する →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- アクセス -->
+    <section id="access" class="section">
+      <h2>アクセス</h2>
+      <p class="center">〒100-0005 東京都千代田区丸の内１丁目８−２ 鉃鋼ビルデイング 30階<br>東京駅 八重洲口より徒歩1分</p>
+      <p class="note center"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d202.5474465858138!2d139.7699627206175!3d35.68293212509998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188b3254eae58d%3A0x8c6878c3eac56676!2z44Ki44Oq44OK44Of44Oz6KO96Jas5qCq5byP5Lya56S-IOacrOekvg!5e0!3m2!1sja!2sjp!4v1795440410969!5m2!1sja!2sjp" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></p>
+    </section>
+
+  </main>
+
+  <div id="site-footer"></div>
+
+</body>
+</html>

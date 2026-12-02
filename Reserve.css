@@ -1,0 +1,195 @@
+/* =====================================================
+   ご予約ページ専用のスタイル(reserve.html だけで使います)
+   style.css の「ご予約フォーム」の指定に、足して使います。
+   ===================================================== */
+
+/* 日付・時間の入力欄のアイコンを、暗い背景で見える色に */
+.form input, .form select, .form textarea { color-scheme: dark; }
+
+/* --- 予約の種類(2択のカード) --- */
+.kind { border: none; margin: 0 0 28px; min-width: 0; }
+.kind legend { font-weight: bold; font-size: 0.95rem; margin-bottom: 10px; }
+.kind-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.form .kind-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 16px 16px 16px 46px;
+  font-weight: normal;
+  background: #1f2a4d;
+  border: 1px solid #3a4880;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+.form .kind-card input {
+  position: absolute;
+  left: 16px;
+  top: 20px;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  accent-color: #f0b429;
+}
+.kind-title { font-weight: bold; font-size: 1rem; }
+.kind-sub { font-size: 0.85rem; opacity: 0.75; }
+.form .kind-card:hover { border-color: #f0b429; }
+.form .kind-card:has(input:checked) { border-color: #f0b429; background: #2a3566; }
+.form .kind-card:focus-within { outline: 2px solid #f0b429; outline-offset: 1px; }
+
+/* --- 種類ごとの入力欄 --- */
+.group[hidden] { display: none; }
+.group-title {
+  margin: 0 0 16px;
+  padding-left: 12px;
+  border-left: 4px solid #f0b429;
+  font-size: 1.1rem;
+}
+
+/* --- 目安料金 --- */
+.estimate {
+  margin: 8px 0 28px;
+  padding: 14px 18px;
+  text-align: center;
+  background: #182040;
+  border: 1px solid #3a4880;
+  border-radius: 8px;
+}
+.estimate strong { margin: 0 8px; font-size: 1.6rem; color: #f0b429; }
+.estimate small { opacity: 0.7; }
+
+/* --- 送信後の内容まとめ --- */
+.form-summary {
+  margin-top: 16px;
+  padding: 14px 18px;
+  text-align: left;
+  white-space: pre-line;        /* 改行をそのまま表示 */
+  font-size: 0.95rem;
+  background: #1f2a4d;
+  border-radius: 8px;
+}
+.form-summary[hidden] { display: none; }
+
+@media (max-width: 520px) {
+  .kind-options { grid-template-columns: 1fr; }
+}
+
+
+/* =====================================================
+   空き状況カレンダー(calendar.js が中身を作ります)
+   ===================================================== */
+.calendar { margin-bottom: 28px; }
+.cal-help { font-size: 0.9rem; opacity: 0.75; margin: -6px 0 14px; }
+
+.cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.cal-title { font-size: 1.15rem; }
+.cal-nav {
+  width: 40px;
+  height: 40px;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: #e8ecf2;
+  background: #1f2a4d;
+  border: 1px solid #3a4880;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.cal-nav:hover:not(:disabled) { border-color: #f0b429; }
+.cal-nav:disabled { opacity: 0.3; cursor: default; }
+.cal-info { font-size: 0.9rem; opacity: 0.85; margin-bottom: 10px; text-align: center; }
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.cal-wd { text-align: center; font-size: 0.8rem; padding: 4px 0; opacity: 0.8; }
+.cal-wd.sun, .cal-day.sun .cal-num { color: #ff9d96; }
+.cal-wd.sat, .cal-day.sat .cal-num { color: #8fc4ff; }
+
+/* 日付のマス */
+.cal-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0;
+  min-height: 64px;
+  padding: 4px 2px;
+  font-family: inherit;
+  color: #e8ecf2;
+  background: #1f2a4d;
+  border: 1px solid #3a4880;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.15s;
+}
+.cal-day:hover:not(:disabled) { border-color: #f0b429; transform: translateY(-1px); }
+.cal-day:focus-visible, .cal-nav:focus-visible { outline: 2px solid #f0b429; outline-offset: 2px; }
+.cal-num  { font-size: 0.85rem; line-height: 1.4; }
+.cal-mark { font-size: 1.1rem; line-height: 1.2; font-weight: bold; }
+.cal-rest { font-size: 0.65rem; line-height: 1.3; opacity: 0.9; white-space: nowrap; }
+.cal-blank { min-height: 1px; }
+
+/* 空き具合(色だけでなく、○△×と数字でも分かるようにしています) */
+.cal-day.ok   { background: rgba(88, 196, 130, 0.14);  border-color: rgba(88, 196, 130, 0.5); }
+.cal-day.ok   .cal-mark, .cal-dot.ok   { color: #7be0a1; }
+.cal-day.few  { background: rgba(240, 180, 41, 0.14);  border-color: rgba(240, 180, 41, 0.55); }
+.cal-day.few  .cal-mark, .cal-dot.few  { color: #f0b429; }
+.cal-day.full { background: rgba(255, 255, 255, 0.04); border-color: #2c3963; cursor: default; opacity: 0.6; }
+.cal-day.full .cal-mark, .cal-dot.full { color: #ff8a80; }
+.cal-day.past { background: transparent; border-color: transparent; cursor: default; opacity: 0.3; }
+.cal-day.is-today .cal-num { text-decoration: underline; text-underline-offset: 3px; }
+
+/* 選んだ日 */
+.cal-day.is-selected, .cal-day.is-selected:disabled { background: #f0b429; border-color: #f0b429; opacity: 1; }
+.cal-day.is-selected .cal-num, .cal-day.is-selected .cal-mark, .cal-day.is-selected .cal-rest { color: #12182b; }
+.cal-day.in-range { background: rgba(240, 180, 41, 0.35); border-color: #f0b429; border-style: dashed; }
+
+/* 凡例 */
+.cal-legend {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 16px;
+  margin-top: 12px;
+  font-size: 0.85rem;
+}
+.cal-dot { display: inline-block; width: 1.3em; margin-right: 2px; font-weight: bold; text-align: center; }
+.cal-dot.sel { color: #f0b429; }
+.cal-note { margin-top: 8px; font-size: 0.8rem; text-align: center; opacity: 0.65; }
+
+@media (max-width: 520px) {
+  .cal-grid { gap: 3px; }
+  .cal-day { min-height: 58px; padding: 3px 0; }
+  .cal-rest { font-size: 0.6rem; }
+}
+
+
+/* =====================================================
+   日付の欄:入力はできません(カレンダーを押すと、日付が入ります)
+   ===================================================== */
+.form .date-view { cursor: pointer; caret-color: transparent; }   /* 文字を入れるカーソルを出さない */
+.form .date-view:not(.is-empty) { border-color: #f0b429; }        /* 選んだら金色の枠 */
+.form .date-view::placeholder { color: rgba(232, 236, 242, 0.55); }
+
+/* カレンダーを読み込めなかったときの案内 */
+.cal-fallback {
+  padding: 12px 16px;
+  font-size: 0.9rem;
+  background: #3a2f12;
+  border: 1px solid #f0b429;
+  border-radius: 8px;
+}

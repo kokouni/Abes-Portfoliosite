@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ご予約 | 眠(ねむり)</title>
+  <meta name="description" content="休憩ラウンジの個室と、ホテル(宿泊)のご予約フォーム。">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="reserve.css">
+  <script src="site.js" defer></script>
+  <script src="reserve.js" defer></script>
+  <script src="re_calender.js" defer></script>
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <section class="page-hero reserve-hero">
+    <p class="eyebrow pop">RESERVATION</p>
+    <h1 class="pop pop-delay">ご予約</h1>
+  </section>
+
+  <main>
+
+    <section class="section">
+      <p class="demo-note">
+        このフォームは、ポートフォリオ用のデモです。入力しても、どこにも送信されません。
+      </p>
+
+      <form id="reserve-form" class="form" novalidate>
+
+        <fieldset class="kind">
+          <legend>ご予約の種類 <span class="req">必須</span></legend>
+          <div class="kind-options">
+            <label class="kind-card">
+              <input type="radio" name="kind" value="lounge" checked>
+              <span class="kind-title">休憩ラウンジの個室</span>
+              <span class="kind-sub">1時間から。作業や仮眠に</span>
+            </label>
+            <label class="kind-card">
+              <input type="radio" name="kind" value="hotel">
+              <span class="kind-title">ホテル(宿泊)</span>
+              <span class="kind-sub">仮眠室・カプセルにご宿泊</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="type-select">
+          <div id="type-lounge" class="field">
+            <label for="l-room">個室のタイプ</label>
+            <select id="l-room" name="l-room">
+              <option value="1000">ワーク個室(電源・デスク付き)¥1,000 / 1時間</option>
+              <option value="1500">リラックス個室(リクライニング)¥1,500 / 1時間</option>
+            </select>
+          </div>
+
+          <div id="type-hotel" class="field" hidden>
+            <label for="h-type">お部屋のタイプ</label>
+            <select id="h-type" name="h-type">
+              <option value="6500">カプセル(¥6,500〜 / 1泊)</option>
+              <option value="8500">スタンダード(¥8,500〜 / 1泊)</option>
+              <option value="9500">プレミアム(¥9,500〜 / 1泊)</option>
+              <option value="11100">個室(¥11,100〜 / 1泊)</option>
+            </select>
+          </div>
+        </div>
+
+        <h3 class="group-title">空き状況</h3>
+        <p class="cal-help" id="cal-help">ご希望の日を、カレンダーから押して選んでください。○△×と「残り○室」で空き部屋数が分かります。</p>
+        <div class="calendar" id="availability-calendar">
+          <p class="cal-fallback">カレンダーを読み込めませんでした。ページを再読み込み(Ctrl + F5)してください。</p>
+        </div>
+
+        <div id="group-lounge" class="group">
+          <h3 class="group-title">休憩ラウンジの個室</h3>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="l-date">ご利用日 <span class="req">必須</span></label>
+              <input type="hidden" id="l-date" name="l-date">
+              <input type="text" id="l-date-view" class="date-view is-empty" readonly placeholder="上のカレンダーから、日付を選んでください">
+            </div>
+            <div class="field">
+              <label for="l-start">開始時間 <span class="req">必須</span></label>
+              <input type="time" id="l-start" name="l-start" value="10:00" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="l-hours">ご利用時間</label>
+            <select id="l-hours" name="l-hours">
+              <option value="1">1時間</option>
+              <option value="2">2時間</option>
+              <option value="3">3時間</option>
+              <option value="4">4時間</option>
+              <option value="5">5時間</option>
+              <option value="6">6時間</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="group-hotel" class="group" hidden>
+          <h3 class="group-title">ホテル(宿泊)</h3>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="h-checkin">チェックイン日 <span class="req">必須</span></label>
+              <input type="hidden" id="h-checkin" name="h-checkin">
+              <input type="text" id="h-checkin-view" class="date-view is-empty" readonly placeholder="上のカレンダーから、日付を選んでください">
+            </div>
+            <div class="field">
+              <label for="h-checkout">チェックアウト日 <span class="req">必須</span></label>
+              <input type="hidden" id="h-checkout" name="h-checkout">
+              <input type="hidden" id="h-nights" name="h-nights" value="1">              <input type="text" id="h-checkout-view" class="date-view is-empty" readonly placeholder="チェックイン日のあとに、日付を選んでください">
+            </div>
+          </div>
+        </div>
+
+        <p class="estimate">
+          目安料金<strong id="estimate-price">¥1,000</strong><small>(税込・架空の料金)</small>
+        </p>
+
+        <div class="field">
+          <label for="name">お名前 <span class="req">必須</span></label>
+          <input type="text" id="name" name="name" autocomplete="name" required>
+        </div>
+
+        <div class="field">
+          <label for="email">メールアドレス <span class="req">必須</span></label>
+          <input type="email" id="email" name="email" autocomplete="email" required>
+        </div>
+
+        <div class="field">
+          <label for="tel">電話番号</label>
+          <input type="tel" id="tel" name="tel" autocomplete="tel">
+        </div>
+
+        <div class="field">
+          <label for="note">ご要望など</label>
+          <textarea id="note" name="note" rows="4"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-block">予約内容を送信する</button>
+
+        <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+        <p id="form-summary" class="form-summary" hidden></p>
+      </form>
+    </section>
+
+    <section class="section alt cta">
+      <h2>お問い合わせ</h2>
+      <p>営業時間：10:00～18:00</p>
+      <p><a class="btn" href="tel:0000000000">電話:02-1234-5678</a></p>
+      <p><a class="btn ghost" href="mailto:info@example.com">メールで問い合わせ</a></p>
+    </section>
+
+  </main>
+
+  <div id="site-footer"></div>
+
+</body>
+</html>
