@@ -5,10 +5,10 @@
   // ▼ メニューの項目(ここを増やす・直す)
   var menu = [
     { href: "whatsabout.html", label: "休憩ラウンジとは" },
-    { href: "lounge.html",     label: "休憩ラウンジ" },
-    { href: "plans.html",      label: "宿泊施設" },
+    { href: "Lounge.html",     label: "休憩ラウンジ" },
+    { href: "Plans.html",      label: "宿泊施設" },
     { href: "access.html",     label: "アクセス" },
-    { href: "reserve.html",    label: "ご予約", reserve: true }
+    { href: "Reserve.html",    label: "ご予約", reserve: true }
   ];
 
   // 今開いているページのファイル名(例: lounge.html)
