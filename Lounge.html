@@ -6,6 +6,7 @@
   <title>ラウンジ | カプセルホテル 眠(ねむり)</title>
   <meta name="description" content="カプセルホテル「眠」の宿泊者専用ラウンジ。ワークスペース、ドリンクコーナー、本棚を備えた共用スペースです。">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="Lounge.css">
   <script src="site.js" defer></script>
 </head>
 <body>
@@ -13,28 +14,102 @@
   <div id="site-header"></div>
 
   <section class="page-hero">
-    <p class="eyebrow">LOUNGE</p>
-    <h1>ラウンジ</h1>
-    <p class="lead">眠る前も、起きてからも。<br>宿泊者だけが使える、ゆるやかな共用スペースです。</p>
+    <p class="eyebrow pop">LOUNGE</p>
+    <h1 class="pop">休憩ラウンジ</h1>
+    <p class="lead pop pop-delay">利用プラン<br>リクライニングで休む、マンガを読む、仕事をする。誰でもご利用できます。</p>
   </section>
 
   <main>
 
     <section class="section">
-      <h2>ラウンジの過ごし方</h2>
-      <div class="grid">
-        <article class="card">
-          <h3>ワークスペース</h3>
-          <p>全席に電源と無料Wi-Fiを用意。出張中の作業やオンライン会議(個室ブース)にもご利用いただけます。</p>
+      <h2>施設案内</h2>
+
+      <!-- 各エリアへのボタン -->
+      <nav class="spot-nav">
+        <a href="#reclining">リクライニングスペース</a>
+        <a href="#room">個室ブース</a>
+        <a href="#work">ワークスペース</a>
+        <a href="#drink">ドリンクコーナー</a>
+        <a href="#book">ブックラウンジ</a>
+      </nav>
+
+      <div class="spots">
+        
+        <article class="spot" id="reclining">
+          <div class="spot-photo">
+            <img src="images/lounge.png" alt="リクライニングスペース">
+          </div>
+          <div class="spot-body">
+            <h3>リクライニングスペース</h3>
+            <p class="spot-text">リクライニング機能のある椅子でおくつろぎいただけます。</p>
+            <ul class="spot-spec">
+              <li>男女フロア別</li>
+              <li>ドリンク・フード持ち込み可</li>
+            </ul>
+          </div>
         </article>
-        <article class="card">
-          <h3>ドリンクコーナー</h3>
-          <p>コーヒー・お茶・ミネラルウォーターは、宿泊中いつでも無料です。</p>
+
+        <article class="spot" id="room">
+          <div class="spot-photo">
+            <img src="images/private.png" alt="個室">
+          </div>
+          <div class="spot-body">
+            <h3>個室ブース</h3>
+            <p class="spot-text">予約必須。ホテルのように休憩いただけます。</p>
+            <ul class="spot-spec">
+              <li>ベッド</li>
+              <li>室内にシャワールーム、トイレ</li>
+            </ul>
+          </div>
         </article>
-        <article class="card">
-          <h3>ブックラウンジ</h3>
-          <p>マンガや旅行ガイドを約300冊。ソファ席で、のんびり読めます。</p>
+
+        <article class="spot" id="work">
+          <div class="spot-photo">
+            <img src="images/workspase.png" alt="ワークスペース">
+          </div>
+          <div class="spot-body">
+            <h3>ワークスペース</h3>
+            <p class="spot-text">出張中の作業やオンライン会議にもご利用いただけます。</p>
+            <ul class="spot-spec">
+              <li>全席に電源</li>
+              <li>無料Wi-Fi</li>
+              <li>半個室</li>
+              <li>カウンター</li>
+            </ul>
+          </div>
         </article>
+
+        <article class="spot" id="drink">
+          <div class="spot-photo">
+            <img src="images/drink.png" alt="ドリンクコーナー">
+          </div>
+          <div class="spot-body">
+            <h3>サービスコーナー</h3>
+            <p class="spot-text">ジュース・コーヒー・お茶・ミネラルウォーターなどご用意してます。</p>
+            <ul class="spot-spec">
+              <li>ドリンクバー</li>
+              <li>自動販売機</li>
+              <li>電子レンジ</li>
+              <li>ポット</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="spot" id="book">
+          <div class="spot-photo">
+            <img src="images/comics.png" alt="ブックラウンジ">
+          </div>
+          <div class="spot-body">
+            <h3>ブックラウンジ</h3>
+            <p class="spot-text">ソファ席で、のんびり読めます。</p>
+            <ul class="spot-spec">
+              <li>マンガ・旅行ガイド 約5万冊</li>
+              <li>ソファ席あり</li>
+              <li>個室ブース、リクライニングスペース持ちこみ可</li>
+            </ul>
+          </div>
+        </article>
+
       </div>
     </section>
 
@@ -46,7 +121,7 @@
             <tr><th>時間帯</th><th>内容</th></tr>
           </thead>
           <tbody>
-            <tr><td>24時間</td><td>ワークスペース・ドリンクコーナー・ブックラウンジ</td></tr>
+            <tr><td>24時間</td><td>ワークスペース・サービスコーナー・ブックラウンジ</td></tr>
             <tr><td>7:00〜10:00</td><td>モーニング(パン・スープ・サラダ)¥500</td></tr>
             <tr><td>22:00〜7:00</td><td>静音時間(会話・通話はご遠慮ください)</td></tr>
           </tbody>
@@ -56,16 +131,10 @@
     </section>
 
     <section class="section">
-      <h2>設備</h2>
-      <ul class="tags">
-        <li>電源付きデスク</li>
-        <li>無料Wi-Fi</li>
-        <li>個室ブース(通話用)</li>
-        <li>電子レンジ</li>
-        <li>自動販売機</li>
-        <li>ソファ席</li>
-        <li>コインランドリー</li>
-      </ul>
+      <h2>館内地図</h2>
+      <div class="amenity-photo">
+        <img src="images/facility.png" alt="ラウンジの設備">
+      </div>
     </section>
 
     <section class="section cta">

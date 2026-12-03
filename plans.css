@@ -69,6 +69,11 @@ html { scroll-behavior: smooth; }
   background: linear-gradient(90deg, rgba(31, 42, 77, 0) 0%, #1f2a4d 100%);
   pointer-events: none;
 }
+.page-hero .pop {
+  animation-duration: 0.9s;
+  animation-delay: 0.1s;
+}
+.page-hero .pop.pop-delay { animation-delay: 0.3s; }
 
 /* --- 文章 --- */
 .room-body {

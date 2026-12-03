@@ -1,0 +1,130 @@
+/* ===== ラウンジページ(客室ページと同じデザイン) ===== */
+
+/* --- 上の帯(ラウンジ) --- */
+.page-hero {
+  min-height: calc(100vh - 80px - 260px);
+  min-height: calc(100svh - 80px - 260px);
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding-bottom: 96px;
+  background:
+    linear-gradient(rgba(18, 24, 43, 0.45), rgba(18, 24, 43, 0.85)),
+    url("images/lounge.png") center / cover no-repeat,
+    linear-gradient(180deg, #1c2748 0%, #12182b 100%);
+}
+.page-hero .pop {
+  animation-duration: 0.9s;
+  animation-delay: 0.1s;
+}
+.page-hero .pop.pop-delay { animation-delay: 0.3s; }
+
+/* --- ボタンを押したときのスクロール --- */
+html { scroll-behavior: smooth; }
+.spot { scroll-margin-top: calc(50vh - 100px); }   /* 押したエリアを、画面の縦の真ん中に止める */
+
+/* --- 各エリアへのボタン --- */
+.spot-nav {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 12px; margin: 0 0 120px;
+}
+.spot-nav a {
+  padding: 10px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #e8ecf2; text-decoration: none; font-size: 0.95rem;
+  transition: background 0.2s, border-color 0.2s;
+}
+.spot-nav a:hover { background: rgba(240, 180, 41, 0.18); border-color: #f0b429; }
+
+/* --- エリアの並び --- */
+.section:has(.spots) { max-width: 1200px !important; }
+.spots { display: flex; flex-direction: column; gap: clamp(120px, 24vh, 240px); width: 100%; max-width: none !important; }
+
+/* --- エリア1つぶんの枠(左=画像 右=文章) --- */
+.spot {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  align-items: stretch;
+  background: #1f2a4d;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+/* --- 画像 --- */
+.spot-photo {
+  position: relative;
+  min-height: 340px;
+  background: linear-gradient(135deg, #2c3963 0%, #182040 100%);
+}
+.spot-photo::after {
+  content: "PHOTO";
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  letter-spacing: 0.3em; font-size: 0.8rem; opacity: 0.35;
+}
+.spot-photo img {
+  position: absolute; inset: 0; z-index: 1;
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.spot-photo::before {
+  content: "";
+  position: absolute; top: 0; right: 0; bottom: 0; z-index: 2;
+  width: 45%;
+  background: linear-gradient(90deg, rgba(31, 42, 77, 0) 0%, #1f2a4d 100%);
+  pointer-events: none;
+}
+
+/* --- 文章 --- */
+.spot-body {
+  align-self: stretch;                  /* 枠の高さいっぱいに広げる */
+  display: flex; flex-direction: column;
+  padding: 50px 36px 28px 24px;         /* 下の 28px が、一番下の文字と枠の下はしとの間隔 */
+}
+.spot-body h3 { text-align: center; margin-bottom: 10px; }
+.spot-body .spot-text { margin: 0 0 14px; font-size: 0.95rem; line-height: 1.8; opacity: 0.9; }
+
+/* --- 設備の箇条書き(オレンジの「・」) --- */
+.spot-spec { list-style: none; margin: 0 0 12px; padding: 0; font-size: 1.2rem; }
+.spot-spec li { padding: 3px 0 3px 1em; position: relative; opacity: 0.9; }
+.spot-spec li::before { content: "・"; position: absolute; left: 0; color: #f0b429; }
+
+/* --- 利用時間など(一番下に置く。客室ページの価格と同じ見た目) --- */
+.spot-body .spot-time { margin: auto 0 0; font-size: 1.9rem; font-weight: bold; color: #f0b429; }   /* margin-top: auto が、下に押し下げる */
+.spot-body .spot-time small { margin-left: 6px; font-size: 0.78rem; font-weight: normal; color: #e8ecf2; opacity: 0.8; }
+
+/* --- スマホ(幅700px以下): 上に画像、下に文章 --- */
+@media (max-width: 700px) {
+  .spots { gap: 36px; }
+  .spot { grid-template-columns: 1fr; scroll-margin-top: 100px; }
+  .spot-photo { min-height: 0; aspect-ratio: 4 / 3; }
+  .spot-photo::before { top: auto; left: 0; width: auto; height: 45%;
+    background: linear-gradient(180deg, rgba(31, 42, 77, 0) 0%, #1f2a4d 100%); }
+  .spot-body { margin: -28px 0 0; padding: 0 20px 24px; }
+}
+
+/* --- 設備(写真+一覧) --- */
+.amenity-photo {
+  max-width: 710px;
+  margin: 0 auto 32px;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+.amenity-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.amenity-list {
+  list-style: none;
+  max-width: 360px;
+  margin: 0 auto;
+  padding: 0;
+  text-align: center;
+}
+.amenity-list li {
+  padding: 12px 0;
+  border-bottom: 1px solid #2c3963;
+}
