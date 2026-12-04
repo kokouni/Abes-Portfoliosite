@@ -48,7 +48,7 @@ a { color: inherit; }
 /* ボタン */
 .btn {
   display: inline-block;
-  padding: 23px 63px;
+  padding: 19px 53px;
   background: #f0b429;
   color: #12182b;
   font-weight: bold;
@@ -178,7 +178,7 @@ a { color: inherit; }
   padding-left: 0.9em;          /* 字間のぶん右にずれて見えるのを直して、真ん中にそろえる */
   opacity: 0.9;
 }
-/*横、高さ*/
+
 @media (max-width: 600px) {
   .hero-photo { min-height: 70vh; padding: 72px 16px; }
   .hero-photo h1 { font-size: 1.8rem; margin: 14px 0 28px; }
