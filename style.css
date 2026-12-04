@@ -119,10 +119,21 @@ a { color: inherit; }
 .site-header nav a.nav-reserve.current { border-bottom: none; padding-bottom: 6px; }
 
 @media (max-width: 600px) {
-  .site-header { justify-content: center; }
-  .site-header nav a { margin-left: 10px; }
+  .site-header { justify-content: center; padding: 10px 12px; }
+  .logo { font-size: 1.8rem; }
+  .site-header nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 14px;
+  }
+  .site-header nav a {
+    margin-left: 0;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+  .site-header nav a.nav-reserve { padding: 4px 14px; }
 }
-
 
 /* ===== 4. ヒーロー(トップの最初の画面) ===== */
 .hero {
