@@ -152,32 +152,33 @@ a { color: inherit; }
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 96px 20px;
+  padding: clamp(24px, 6vh, 96px) 20px;
   background:
     linear-gradient(180deg, rgba(18, 24, 43, 0.55) 0%, rgba(18, 24, 43, 0.35) 45%, #12182b 100%),
     url("images/hero.png") center / cover no-repeat;
 }
 .hero-inner { max-width: 760px; }
 .hero-photo h1 {
-  font-size: 2.6rem;
-  margin: 20px 0 48px;          /* 上=「Lounge ＆ HOTEL」との間 / 下=説明文との間 */
+  font-size: clamp(0.6rem, 6vh, 2.6rem);
+  margin: clamp(6px, 2vh, 16px) 0;
   text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
 }
+/*  説明文　言葉の途中で折り返さない(Chrome) */
 .hero-photo .lead {
-  font-size: 1.35rem;           /* 説明文の大きさ */
-  line-height: 1.9;
-  margin-bottom: 48px;          /* 説明文とボタンの間 */
+  font-size: clamp(0.9rem, 2.6vh, 1.1rem);
+  margin-bottom: clamp(14px, 3.5vh, 32px);
   text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6);
   opacity: 1;
-  word-break: auto-phrase;      /* 言葉の途中で折り返さない(Chrome) */
+  word-break: auto-phrase;
 }
+
 .hero-photo .eyebrow {          /* Lounge ＆ HOTEL */
-  font-size: 1.5rem;
+  font-size: clamp(1rem, 3.4vh, 1.5rem);
   letter-spacing: 0.9em;
   padding-left: 0.9em;          /* 字間のぶん右にずれて見えるのを直して、真ん中にそろえる */
   opacity: 0.9;
 }
-
+/*横、高さ*/
 @media (max-width: 600px) {
   .hero-photo { min-height: 70vh; padding: 72px 16px; }
   .hero-photo h1 { font-size: 1.8rem; margin: 14px 0 28px; }
