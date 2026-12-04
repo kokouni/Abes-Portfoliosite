@@ -414,6 +414,17 @@ h2 {
 }
 .features .card-body { padding: 8px 36px 40px; }
 
+/* タブレット:2列 */
+@media (max-width: 900px) {
+  .features .grid { grid-template-columns: repeat(2, 1fr); }
+}
+/* スマホ:1列 */
+@media (max-width: 600px) {
+  .features .grid { grid-template-columns: 1fr; gap: 20px; }
+  .features .card-body { padding: 8px 24px 28px; }
+  .features h2 { font-size: 2.2rem; }
+}
+
 /* ===== 9. トップのメニューカード ===== */
 .menu-section { max-width: 1100px; }
 .section.menu-section { padding-top: 200px; }
@@ -645,3 +656,7 @@ footer p { margin-top: 4px; }
 .to-top span { margin-top: 2px; font-size: 1.5rem; font-weight: bold; letter-spacing: 0.1em; }
 .to-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
 .to-top:hover { background: #ffc94d; }
+@media (max-width: 600px) {
+  .to-top { right: 16px; bottom: 16px; width: 64px; height: 64px; font-size: 1.5rem; }
+  .to-top span { font-size: 0.9rem; }
+}
